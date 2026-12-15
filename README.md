@@ -1,26 +1,50 @@
-# Video Downloader Local
+<div align="center">
+  <img src="assets/banner.png" width="100%" alt="Video Downloader Local">
+  <p><strong>Русский</strong> &nbsp; · &nbsp; <a href="README.en.md">English</a></p>
+  <p><strong>Скачивайте видео и музыку через браузер на Windows</strong></p>
+  <p>🎬 Выбор разрешения &nbsp; · &nbsp; 🎧 Аудио в MP3 &nbsp; · &nbsp; 💻 Локальный запуск</p>
+  <p><a href="https://github.com/VortexSkySeeker/video-downloader-local/archive/refs/heads/main.zip"><strong>Скачать ZIP</strong></a> &nbsp; · &nbsp; <a href="#start">Первый запуск</a> &nbsp; · &nbsp; <a href="#quality">Качество</a> &nbsp; · &nbsp; <a href="#help">Помощь</a></p>
+</div>
 
-## Русский
+Вставьте ссылку на отдельный ролик с YouTube, TikTok или Instagram либо на трек с SoundCloud. Программа покажет название и доступные варианты загрузки. Поддержка других сайтов зависит от [yt-dlp](https://github.com/yt-dlp/yt-dlp).
 
-Локальная программа для Windows, которая скачивает отдельные ролики с YouTube, TikTok, Instagram и других сайтов, поддерживаемых yt-dlp. В браузере можно посмотреть доступные разрешения и выбрать нужное. В режиме **«Лучшее доступное»** программа выбирает качество автоматически. Если видео и звук отдаются отдельно, FFmpeg объединяет их в один файл.
+<a id="start"></a>
+## 🚀 Первый запуск
 
-1. Установите Python с командой `python` в PATH. Для YouTube также рекомендуется Node.js.
-2. Скачайте и распакуйте репозиторий, затем запустите `Start.cmd`. При первом запуске потребуется интернет для установки зависимостей. Интерфейс откроется в браузере.
-3. Вставьте адрес ролика и нажмите **«Проверить ссылку»**. Выберите качество и нажмите **«Скачать»**.
+1. Установите [Python для Windows](https://www.python.org/downloads/windows/). Проверьте в PowerShell, что команда `python --version` выводит версию Python. Для YouTube также рекомендуется [Node.js](https://nodejs.org/).
+2. Скачайте ZIP по ссылке выше, полностью распакуйте его и дважды нажмите [`Start.cmd`](Start.cmd). При первом запуске скрипт создаст окружение `.venv` и установит зависимости через интернет. FFmpeg входит в комплект зависимостей.
+3. Когда откроется вкладка браузера, вставьте ссылку в поле **Ссылка на трек или видео** и нажмите **Проверить ссылку**.
+4. Проверьте название, выберите **Качество и формат** и нажмите **Скачать**.
 
-Вставьте ссылку на трек SoundCloud, чтобы скачать музыку в MP3. Для видео можно выбрать «♫ Музыка · MP3», чтобы сохранить только звук.
+Готовый файл появится в `%USERPROFILE%\Downloads`. Полный путь будет в поле **Файл в папке загрузок**. Если файл с таким именем уже есть, программа добавит номер, например `Концерт (1).mp3`.
 
-Готовый файл появится в `%USERPROFILE%\Downloads`. Полный путь отобразится в интерфейсе. Чтобы остановить программу, закройте окно командной строки.
+<a id="quality"></a>
+## 🎚️ Как выбрать качество
 
-## English
+| Что нужно | Что выбрать | Результат |
+| --- | --- | --- |
+| Видео в максимальном качестве | **Лучшее доступное** | Программа сама выберет доступные потоки видео и звука |
+| Видео определённого разрешения | Например, **720p** или **1080p** | В списке появятся только доступные для этой ссылки варианты |
+| Только звук из видео | **♫ Музыка · MP3** | FFmpeg сохранит звуковую дорожку в MP3 |
+| Трек без видео | **♫ Музыка · MP3** | Для аудиоссылок этот режим выбирается автоматически |
 
-A local Windows app for downloading individual videos from YouTube, TikTok, Instagram and other sites supported by yt-dlp. The browser interface lists the available resolutions. Select one or let the app pick the best available quality. When the source provides separate video and audio tracks, FFmpeg combines them into one file.
+Если видео и звук приходят отдельно, FFmpeg объединяет их в один файл. Программа обрабатывает по одной записи. Плейлисты и прямые эфиры не поддерживаются.
 
-1. Install Python and make sure the `python` command is on your PATH. Node.js is also recommended for YouTube.
-2. Download and extract the repository, then run `Start.cmd`. The first launch needs an internet connection to install dependencies. The interface opens in your browser.
-3. Paste a video URL and click **Проверить ссылку** (Check link). Pick a resolution or **Лучшее доступное** (Best available), then click **Скачать** (Download).
+<a id="help"></a>
+## 🧰 Частые вопросы
 
-Paste a SoundCloud track URL to download music as MP3. For videos, select **♫ Музыка · MP3** to save the audio track.
+**Почему нужно проверить ссылку ещё раз?**
 
-The app saves the file in `%USERPROFILE%\Downloads` and displays its full path. Close the command window to stop the app.
+После изменения адреса нажмите **Проверить ссылку**. У новой записи может быть другой набор разрешений.
 
+**Где работает интерфейс?**
+
+[Gradio](https://github.com/gradio-app/gradio) запускает локальный сервер на `127.0.0.1`. Если вкладка не открылась автоматически, скопируйте локальный адрес из окна командной строки в браузер. Для получения информации и скачивания нужен доступ к исходному сайту.
+
+**Как остановить программу?**
+
+Дождитесь завершения загрузки и закройте окно командной строки. Чтобы запустить программу снова, откройте `Start.cmd`.
+
+---
+
+<sub>Автор · [VortexSkySeeker](https://github.com/VortexSkySeeker)　 /　 [Исходный код](app.py)　 /　 [Иконка](assets/icon.svg)</sub>

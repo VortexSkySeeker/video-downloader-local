@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Video Downloader Local">
+  <rect x="2" y="2" width="124" height="124" rx="33" fill="#162844" stroke="#416182" stroke-width="3"/>
+  <rect x="23" y="24" width="82" height="58" rx="15" fill="#74efd2"/>
+  <path d="M56 40 Q52 38 52 43 V63 Q52 68 56 66 L74 56 Q79 53 74 50Z" fill="#132640"/>
+  <path d="M26 94 H42 L64 110 L86 94 H102" fill="none" stroke="#a9baff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
